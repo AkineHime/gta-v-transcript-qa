@@ -27,12 +27,24 @@ from rag_transcript_qa.web_retrieval import (
 )
 
 
-def _load_answer_rules() -> dict:
-    """Load answer rules JSON for pattern-based extraction."""
-    rules_path = Path(__file__).parent / "data" / "answer_rules.json"
-    if not rules_path.exists():
-        return {}
-    return json.loads(rules_path.read_text(encoding="utf-8"))
+REFERENCE_MARKERS = {
+    "Fast and Furious": [
+        "fast and furious",
+        "vin diesel",
+        "dom torreto",
+        "dom toretto",
+        "family",
+        "paul walker",
+    ],
+    "Need for Speed": [
+        "need for speed",
+    ],
+    "Transformers": [
+        "transformers",
+        "bumblebee",
+        "optimus prime",
+    ],
+}
 
 
 STOPWORDS = {
@@ -93,15 +105,13 @@ def _timestamp(seconds: float) -> str:
 def _detect_reference_families(segments: list[TranscriptSegment]) -> dict[str, int]:
     """Count occurrences of reference families across the transcript.
 
-    Uses reference markers from answer_rules.json.
+    Uses built-in reference marker families.
     Returns dict mapping family name to occurrence count.
     """
-    rules = _load_answer_rules()
-    ref_markers = rules.get("reference_markers", {})
     # Build normalized text of entire transcript
     full_text = " ".join(seg.normalized_text for seg in segments).lower()
     counts: dict[str, int] = {}
-    for family, markers in ref_markers.items():
+    for family, markers in REFERENCE_MARKERS.items():
         count = 0
         for marker in markers:
             # Count occurrences of each marker phrase
@@ -353,7 +363,6 @@ def _rule_extract_from_full_transcript(
 ) -> str | None:
     q = _normalize(question)
     full = " ".join(seg.normalized_text for seg in segments)
-    rules = _load_answer_rules()
 
     def _fmt(answer: str, evidence: str, confidence: str = "high") -> str:
         confidence_pct = _confidence_percent(confidence)
@@ -468,15 +477,6 @@ def _rule_extract_from_full_transcript(
         or "what are they doing" in q
         or "what is the video about" in q
     ):
-        # Try challenge patterns from rules
-        challenge_patterns = [
-            str(x).lower() for x in list(rules.get("challenge_patterns", []))
-        ]
-        for pattern in challenge_patterns:
-            if pattern and pattern in full:
-                # Use the pattern itself as the concise answer
-                return _fmt(pattern, f"challenge phrase: {pattern}", confidence="high")
-
         # Fallback: regex capture "today we're going to ..."
         challenge_match = re.search(
             r"today we['']?re going to ([^.?!]+)",

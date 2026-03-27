@@ -9,7 +9,7 @@ import re
 
 import whisper
 
-from rag_transcript_qa.lexicon import load_gaming_lexicon, load_gta_protected_terms, add_normalized_text_to_segments
+from rag_transcript_qa.lexicon import load_gta_protected_terms, add_normalized_text_to_segments
 
 
 def _normalize_text_for_dedupe(text: str) -> str:
@@ -94,7 +94,7 @@ def transcribe_audio(
     language: str | None = None,
     collapse_duplicates: bool = True,
     clean_artifacts: bool = True,
-    apply_gaming_normalization: bool = True,
+    apply_transcript_normalization: bool = True,
 ) -> list[dict]:
     """Transcribe audio with Whisper and save segments with timestamps.
 
@@ -108,7 +108,7 @@ def transcribe_audio(
         language: Optional language code (e.g., "ko", "en").
         collapse_duplicates: Merge consecutive duplicate lines to reduce noise.
         clean_artifacts: Remove obvious low-value ASR artifact segments.
-        apply_gaming_normalization: Attach normalized text for slang-robust retrieval.
+        apply_transcript_normalization: Attach normalized text for retrieval consistency.
 
     Returns:
         List of transcript segments.
@@ -143,11 +143,9 @@ def transcribe_audio(
     if clean_artifacts:
         segments = clean_transcript_artifacts(segments)
 
-    if apply_gaming_normalization:
-        lexicon = load_gaming_lexicon()
+    if apply_transcript_normalization:
         protected_terms = load_gta_protected_terms()
-        lexicon["gta_protected_terms"] = protected_terms
-        segments = add_normalized_text_to_segments(segments, lexicon)
+        segments = add_normalized_text_to_segments(segments, protected_terms)
 
     transcript_json_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
