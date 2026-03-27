@@ -1,0 +1,8 @@
+openai-whisper
+sentence-transformers
+faiss-cpu
+ollama
+transformers
+torch
+pyannote.audio
+requests

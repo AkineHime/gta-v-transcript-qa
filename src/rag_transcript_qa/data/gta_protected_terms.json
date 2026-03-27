@@ -1,0 +1,214 @@
+{
+  "characters": {
+    "protagonists": [
+      "michael",
+      "franklin",
+      "trevor"
+    ],
+    "major_npcs": [
+      "lamar",
+      "lester",
+      "amanda",
+      "tracey",
+      "jimmy",
+      "ron",
+      "wade",
+      "floyd",
+      "devin weston",
+      "martin madrazo",
+      "solomon",
+      "steve haines",
+      "dave Norton"
+    ]
+  },
+  "locations": {
+    "cities_regions": [
+      "los santos",
+      "blaine county",
+      "sandy shores",
+      "paleto bay",
+      "north yankton",
+      "san andreas"
+    ],
+    "districts": [
+      "vespucci",
+      "vinewood",
+      "downtown",
+      "mirror park",
+      "la puerta",
+      "del perro",
+      "davis",
+      "rancho",
+      "strawberry",
+      "pillbox hill",
+      "port of south los santos",
+      "chumash"
+    ],
+    "landmarks_places": [
+      "maze bank",
+      "maze bank tower",
+      "union depository",
+      "ls customs",
+      "ammu nation",
+      "ammunation",
+      "benny's",
+      "bennys",
+      "grove street",
+      "mount chiliad",
+      "galileo observatory",
+      "los santos international airport",
+      "fort zancudo",
+      "zancudo river",
+      "great ocean highway",
+      "vinewood sign",
+      "dignity",
+      "dignity haven",
+      "beeker's garage",
+      "lowriders"
+    ]
+  },
+  "factions_agencies": {
+    "law_enforcement": [
+      "lspd",
+      "lssp",
+      "blaine county sheriff",
+      "bcso",
+      "san andreas highway patrol",
+      "sahp",
+      "fib",
+      "iaa",
+      "merryweather",
+      "noose"
+    ],
+    "criminal_gangs": [
+      "ballas",
+      "families",
+      "vagos",
+      "marabunta",
+      "lost mc"
+    ]
+  },
+  "gameplay_states_ui": {
+    "wanted_system": [
+      "wanted level",
+      "stars",
+      "bounty",
+      "hidden",
+      "incognito"
+    ],
+    "death_failure": [
+      "wasted",
+      "busted",
+      "arrested"
+    ],
+    "ui_elements": [
+      "mini map",
+      "radar",
+      "hud",
+      "phone",
+      "weapon wheel",
+      "character wheel"
+    ]
+  },
+  "heist_mission_terms": {
+    "heist_phases": [
+      "heist",
+      "setup",
+      "finale",
+      "prep",
+      "preparation",
+      "approach",
+      "getaway",
+      "escape",
+      "loot",
+      "take",
+      "payout",
+      "cut",
+      "crew"
+    ],
+    "mission_outcomes": [
+      "mission passed",
+      "objective complete"
+    ],
+    "heist_names": [
+      "paleto bay heist",
+      "doomsday scenario",
+      "bureau raid",
+      "jewel store job"
+    ]
+  },
+  "vehicles": {
+    "brands": [
+      "declasse",
+      "bravado",
+      "vapid",
+      "imponte",
+      "dinka",
+      "pegassi",
+      "prospero",
+      "obey",
+      "benefactor",
+      "grotti",
+      "coil",
+      "overflod",
+      "weazel",
+      "karin",
+      "maibatsu"
+    ],
+    "common_vehicles": [
+      "oppressor",
+      "kuruma",
+      "zentorno",
+      "adder",
+      "bati",
+      "voltic",
+      "cheetah",
+      "sultan",
+      "rhino",
+      "apc",
+      "hydra",
+      "buzzard",
+      "cargobob",
+      "blazer"
+    ]
+  },
+  "weapons": {
+    "types": [
+      "pistol",
+      "combat pistol",
+      "carbine rifle",
+      "special carbine",
+      "assault rifle",
+      "shotgun",
+      "sniper rifle",
+      "heavy sniper",
+      "marksman rifle",
+      "rpg",
+      "sticky bomb",
+      "grenade",
+      "minigun"
+    ]
+  },
+  "online_mode": {
+    "roles": [
+      "ceo",
+      "vip",
+      "associate",
+      "mc president"
+    ],
+    "businesses": [
+      "nightclub",
+      "bunker",
+      "mc clubhouse",
+      "cargo warehouse",
+      "vehicle warehouse",
+      "hangar"
+    ],
+    "activities": [
+      "import export",
+      "vehicle cargo",
+      "air freight",
+      "gunrunning"
+    ]
+  }
+}
