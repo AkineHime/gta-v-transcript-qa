@@ -1,54 +1,28 @@
-# GTA V Transcript QA
+# GTA V Transcript Q&A
 
-Question-answering tool for GTA V gameplay videos using Whisper transcription and OpenRouter-based answering.
+Ask questions about a GTA V gameplay video and get answers based on what was said in it.
 
-## Install
+## How it works
 
-1. Clone the repository.
-2. Install Python dependencies:
+1. **Build:** Whisper transcribes the video. A list of protected game terms helps keep names spelled correctly.
+2. **Ask:** the tool finds the relevant parts of the transcript and sends them to a language model through OpenRouter, which writes the answer.
+
+With `--allow-online`, it can also look up people and places the transcript mentions.
+
+## Run it
+
+You need Python, [ffmpeg](https://ffmpeg.org/) on your `PATH`, and an OpenRouter API key.
 
 ```powershell
 pip install -r requirements.txt
+$env:OPENROUTER_API_KEY = 'YOUR_KEY'
+
+python src/main.py build --video "video.mp4" --output-dir ./artifacts
+python src/main.py ask --output-dir ./artifacts --question "What is the video about?"
 ```
 
-3. Make sure `ffmpeg` is installed and available in `PATH`.
+Leave out `--question` to ask several questions in a row. Add `--allow-inference` to let the model reason beyond the exact words.
 
-4. Set your OpenRouter API key in PowerShell:
+## Status
 
-```powershell
-$env:OPENROUTER_API_KEY='YOUR_OPENROUTER_KEY'
-```
-
-## Build
-
-Generate transcript and index artifacts from a video:
-
-```powershell
-python src/main.py build --video "C:\path\to\video.mp4" --output-dir .\artifacts
-```
-
-Example:
-
-```powershell
-python src/main.py build --video "C:\Users\ADMIN\Videos\4K Video Downloader+\-CtpFemAxOs.mp4" --output-dir .\artifacts
-```
-
-## Run
-
-Start interactive question answering:
-
-```powershell
-python src/main.py ask --output-dir .\artifacts --allow-inference --allow-online
-```
-
-Ask a single question directly:
-
-```powershell
-python src/main.py ask --output-dir .\artifacts --question "what is the video about?" --allow-inference --allow-online
-```
-
-## Notes
-
-- `build` extracts audio, transcribes the video, applies GTA-focused normalization, and creates runtime artifacts.
-- `ask` uses the saved transcript to answer questions.
-- Online lookup is only used for transcript-mentioned entity details when enabled.
+Finished as an experiment. [Live News Q&A](https://github.com/AkineHime/live-news-qa) takes the same idea further, with live streams and timestamped citations.
